@@ -34,9 +34,6 @@
 - Create: `vite.config.ts`
 - Create: `index.html`
 - Create: `src/vite-env.d.ts`
-- Create: `src/main.tsx`
-- Create: `src/App.tsx`
-- Create: `src/styles.css`
 
 - [ ] **Step 1: Create package metadata**
 
@@ -128,7 +125,7 @@ Create `src/vite-env.d.ts`:
 /// <reference types="vite/client" />
 ```
 
-- [ ] **Step 3: Create the HTML and temporary application shell**
+- [ ] **Step 3: Create the HTML entry**
 
 Create `index.html`:
 
@@ -155,40 +152,6 @@ Create `index.html`:
 </html>
 ```
 
-Create `src/main.tsx`:
-
-```tsx
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { App } from "./App";
-import "./styles.css";
-
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
-```
-
-Create temporary `src/App.tsx`:
-
-```tsx
-export function App() {
-  return <main>Conflux Integrated Portal</main>;
-}
-```
-
-Create temporary `src/styles.css`:
-
-```css
-html,
-body,
-#root {
-  min-height: 100%;
-  margin: 0;
-}
-```
-
 - [ ] **Step 4: Install dependencies**
 
 Run:
@@ -199,20 +162,20 @@ pnpm install
 
 Expected: exit 0 and `pnpm-lock.yaml` created.
 
-- [ ] **Step 5: Verify the scaffold**
+- [ ] **Step 5: Verify the installed toolchain**
 
 Run:
 
 ```bash
-pnpm build
+pnpm exec vite --version && pnpm exec vitest --version
 ```
 
-Expected: exit 0 and Vite reports a production build in `dist/`.
+Expected: exit 0 and both tools print their installed versions.
 
 - [ ] **Step 6: Commit the scaffold**
 
 ```bash
-git add package.json pnpm-lock.yaml tsconfig.json vite.config.ts index.html src
+git add package.json pnpm-lock.yaml tsconfig.json vite.config.ts index.html src/vite-env.d.ts
 git commit -m "chore: scaffold iframe portal"
 ```
 
@@ -222,7 +185,9 @@ git commit -m "chore: scaffold iframe portal"
 - Create: `src/apps.ts`
 - Create: `src/test/setup.ts`
 - Create: `src/App.test.tsx`
-- Modify: `src/App.tsx`
+- Create: `src/App.tsx`
+- Create: `src/main.tsx`
+- Create: `src/styles.css`
 
 - [ ] **Step 1: Create the test setup**
 
@@ -297,7 +262,17 @@ describe("App", () => {
 });
 ```
 
-- [ ] **Step 3: Run the tests and verify they fail**
+- [ ] **Step 3: Add the smallest importable shell**
+
+Create `src/App.tsx`:
+
+```tsx
+export function App() {
+  return null;
+}
+```
+
+- [ ] **Step 4: Run the tests and verify they fail**
 
 Run:
 
@@ -307,7 +282,7 @@ pnpm test
 
 Expected: FAIL because the temporary shell has no iframe navigation or controls.
 
-- [ ] **Step 4: Create the trusted application registry**
+- [ ] **Step 5: Create the trusted application registry**
 
 Create `src/apps.ts`:
 
@@ -334,7 +309,7 @@ export type PortalApp = (typeof portalApps)[number];
 export type PortalAppId = PortalApp["id"];
 ```
 
-- [ ] **Step 5: Implement the minimal portal behavior**
+- [ ] **Step 6: Implement the minimal portal behavior**
 
 Replace `src/App.tsx` with:
 
@@ -425,20 +400,49 @@ export function App() {
 }
 ```
 
-- [ ] **Step 6: Run tests and verify they pass**
+- [ ] **Step 7: Add the browser entry point and baseline layout**
+
+Create `src/main.tsx`:
+
+```tsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { App } from "./App";
+import "./styles.css";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
+
+Create `src/styles.css`:
+
+```css
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+```
+
+- [ ] **Step 8: Run tests and verify they pass**
 
 Run:
 
 ```bash
-pnpm test
+pnpm test && pnpm build
 ```
 
-Expected: 3 tests pass.
+Expected: 3 tests pass and the production build exits 0.
 
-- [ ] **Step 7: Commit the behavior**
+- [ ] **Step 9: Commit the behavior**
 
 ```bash
-git add src/apps.ts src/test/setup.ts src/App.test.tsx src/App.tsx
+git add src/apps.ts src/test/setup.ts src/App.test.tsx src/App.tsx src/main.tsx src/styles.css
 git commit -m "feat: add persistent iframe switching"
 ```
 
