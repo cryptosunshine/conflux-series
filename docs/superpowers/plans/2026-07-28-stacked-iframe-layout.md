@@ -277,7 +277,7 @@ At `http://localhost:5173/`, verify:
 - The outer document scrolls vertically through three 900px sections.
 - At 390×844, the three iframe sections remain full width and use 760px heights.
 
-- [ ] **Step 7: Commit and push**
+- [x] **Step 7: Commit and push**
 
 Run:
 
