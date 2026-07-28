@@ -206,6 +206,10 @@ Create `src/test/setup.ts`:
 
 ```ts
 import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach } from "vitest";
+
+afterEach(cleanup);
 ```
 
 - [ ] **Step 2: Write failing user-flow tests**
