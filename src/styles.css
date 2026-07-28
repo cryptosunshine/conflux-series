@@ -16,28 +16,22 @@ html,
 body,
 #root {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   margin: 0;
 }
 
-button {
-  font: inherit;
+body {
+  background: #e9efec;
 }
 
 .portal-shell {
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   background: #f8faf9;
 }
 
 .portal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 14px 24px;
+  padding: 20px 24px 22px;
   color: #f7fbf9;
   background: #102f28;
   border-bottom: 1px solid #24483f;
@@ -49,12 +43,12 @@ button {
 }
 
 .portal-header h1 {
-  font-size: clamp(1.2rem, 2vw, 1.7rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  letter-spacing: -0.025em;
 }
 
 .eyebrow {
-  margin-bottom: 3px;
+  margin-bottom: 4px;
   color: #9bd7c2;
   font-size: 0.72rem;
   font-weight: 700;
@@ -62,135 +56,88 @@ button {
   text-transform: uppercase;
 }
 
-.portal-actions,
-.app-tabs {
+.portal-content {
+  display: grid;
+  gap: 28px;
+  padding: 24px 24px 48px;
+}
+
+.portal-section {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #d8e2de;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(21, 49, 41, 0.08);
+}
+
+.section-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.portal-actions button,
-.app-tabs button {
-  min-height: 38px;
-  padding: 8px 14px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  cursor: pointer;
-  transition:
-    color 150ms ease,
-    background-color 150ms ease,
-    border-color 150ms ease,
-    transform 150ms ease;
-}
-
-.portal-actions button {
-  color: #f7fbf9;
-  background: #1c4a3f;
-  border-color: #35685b;
-}
-
-.portal-actions button:hover {
-  background: #285e51;
-  transform: translateY(-1px);
-}
-
-.portal-actions button:focus-visible,
-.app-tabs button:focus-visible {
-  outline: 3px solid #f1a088;
-  outline-offset: 2px;
-}
-
-.app-tabs {
-  overflow-x: auto;
-  padding: 10px 24px;
-  background: #ffffff;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 58px;
+  padding: 12px 18px;
   border-bottom: 1px solid #dbe4e0;
 }
 
-.app-tabs button {
+.section-header h2 {
+  margin: 0;
+  color: #18362e;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.section-header a {
   flex: 0 0 auto;
-  color: #53655f;
-  background: #eef3f1;
+  color: #a83e27;
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: none;
+  text-underline-offset: 3px;
 }
 
-.app-tabs button:hover {
-  color: #263b34;
-  background: #e0e9e5;
+.section-header a:hover {
+  text-decoration: underline;
 }
 
-.app-tabs button[aria-pressed="true"] {
-  color: #ffffff;
-  background: #c4492d;
+.section-header a:focus-visible {
+  outline: 3px solid #f1a088;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.frame-stage {
-  position: relative;
-  min-height: 0;
-  padding: 12px;
-  background: #e9efec;
-}
-
-.frame-stage iframe {
+.portal-section iframe {
+  display: block;
   width: 100%;
-  height: 100%;
-  border: 1px solid #ccd8d3;
-  border-radius: 10px;
+  height: 900px;
+  border: 0;
   background: #ffffff;
-  box-shadow: 0 10px 30px rgba(21, 49, 41, 0.1);
-  animation: frame-reveal 180ms ease-out;
-}
-
-.frame-stage iframe[hidden] {
-  display: none;
-}
-
-@keyframes frame-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @media (max-width: 720px) {
   .portal-header {
-    align-items: flex-start;
-    padding: 12px 14px;
+    padding: 16px 14px 18px;
   }
 
-  .portal-actions {
-    align-items: stretch;
-    flex-direction: column;
+  .portal-content {
+    gap: 18px;
+    padding: 14px 8px 28px;
   }
 
-  .portal-actions button {
-    min-height: 34px;
-    padding: 6px 10px;
+  .portal-section {
+    border-radius: 6px;
+  }
+
+  .section-header {
+    min-height: 52px;
+    padding: 10px 12px;
+  }
+
+  .section-header a {
     font-size: 0.78rem;
   }
 
-  .app-tabs {
-    padding: 8px 12px;
-  }
-
-  .frame-stage {
-    padding: 6px;
-  }
-
-  .frame-stage iframe {
-    border-radius: 6px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portal-actions button,
-  .app-tabs button,
-  .frame-stage iframe {
-    transition: none;
-    animation: none;
+  .portal-section iframe {
+    height: 760px;
   }
 }

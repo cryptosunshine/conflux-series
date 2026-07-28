@@ -17,7 +17,7 @@
 - Modify: `src/App.tsx`
 - Modify: `src/styles.css`
 
-- [ ] **Step 1: Replace the switching tests with stacked-layout tests**
+- [x] **Step 1: Replace the switching tests with stacked-layout tests**
 
 Replace `src/App.test.tsx` with:
 
@@ -65,7 +65,7 @@ describe("App", () => {
 });
 ```
 
-- [ ] **Step 2: Run the tests and verify they fail**
+- [x] **Step 2: Run the tests and verify they fail**
 
 Run:
 
@@ -75,7 +75,7 @@ pnpm test
 
 Expected: FAIL because Conflux Scan and Storage Scan are not initially rendered, switching buttons still exist, and section links do not exist.
 
-- [ ] **Step 3: Replace the stateful application shell**
+- [x] **Step 3: Replace the stateful application shell**
 
 Replace `src/App.tsx` with:
 
@@ -117,7 +117,7 @@ export function App() {
 }
 ```
 
-- [ ] **Step 4: Replace the switching layout styles**
+- [x] **Step 4: Replace the switching layout styles**
 
 Replace `src/styles.css` with:
 
@@ -250,7 +250,7 @@ body {
 }
 ```
 
-- [ ] **Step 5: Run automated verification**
+- [x] **Step 5: Run automated verification**
 
 Run:
 
@@ -260,7 +260,7 @@ pnpm test && pnpm build
 
 Expected: 4 tests pass and Vite production build exits 0.
 
-- [ ] **Step 6: Verify the browser layout**
+- [x] **Step 6: Verify the browser layout**
 
 Run:
 

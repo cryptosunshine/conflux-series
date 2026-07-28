@@ -6,6 +6,9 @@ Minimal iframe PoC for:
 - Conflux Scan
 - Storage Scan
 
+The three applications are displayed together as full-width sections in one
+vertically scrolling page.
+
 ## Local development
 
 ```bash
