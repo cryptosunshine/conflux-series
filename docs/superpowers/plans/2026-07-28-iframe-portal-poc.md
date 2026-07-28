@@ -1,6 +1,6 @@
 # Iframe Portal PoC Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Build one responsive page that switches among Online Portal, Conflux Scan, and Storage Scan in persistent iframes, with the minimum required embedding security configuration and operator documentation.
 
@@ -37,7 +37,7 @@
 - Create: `index.html`
 - Create: `src/vite-env.d.ts`
 
-- [ ] **Step 1: Create package metadata**
+- [x] **Step 1: Create package metadata**
 
 Create `package.json`:
 
@@ -85,7 +85,7 @@ coverage/
 .DS_Store
 ```
 
-- [ ] **Step 2: Create TypeScript and Vite configuration**
+- [x] **Step 2: Create TypeScript and Vite configuration**
 
 Create `tsconfig.json`:
 
@@ -136,7 +136,7 @@ Create `src/vite-env.d.ts`:
 /// <reference types="vite/client" />
 ```
 
-- [ ] **Step 3: Create the HTML entry**
+- [x] **Step 3: Create the HTML entry**
 
 Create `index.html`:
 
@@ -163,7 +163,7 @@ Create `index.html`:
 </html>
 ```
 
-- [ ] **Step 4: Install dependencies**
+- [x] **Step 4: Install dependencies**
 
 Run:
 
@@ -173,7 +173,7 @@ pnpm install
 
 Expected: exit 0 and `pnpm-lock.yaml` created.
 
-- [ ] **Step 5: Verify the installed toolchain**
+- [x] **Step 5: Verify the installed toolchain**
 
 Run:
 
@@ -183,7 +183,7 @@ pnpm exec vite --version && pnpm exec vitest --version
 
 Expected: exit 0 and both tools print their installed versions.
 
-- [ ] **Step 6: Commit the scaffold**
+- [x] **Step 6: Commit the scaffold**
 
 ```bash
 git add .gitignore package.json pnpm-lock.yaml tsconfig.json vite.config.ts index.html src/vite-env.d.ts
@@ -200,7 +200,7 @@ git commit -m "chore: scaffold iframe portal"
 - Create: `src/main.tsx`
 - Create: `src/styles.css`
 
-- [ ] **Step 1: Create the test setup**
+- [x] **Step 1: Create the test setup**
 
 Create `src/test/setup.ts`:
 
@@ -212,7 +212,7 @@ import { afterEach } from "vitest";
 afterEach(cleanup);
 ```
 
-- [ ] **Step 2: Write failing user-flow tests**
+- [x] **Step 2: Write failing user-flow tests**
 
 Create `src/App.test.tsx`:
 
@@ -277,7 +277,7 @@ describe("App", () => {
 });
 ```
 
-- [ ] **Step 3: Add the smallest importable shell**
+- [x] **Step 3: Add the smallest importable shell**
 
 Create `src/App.tsx`:
 
@@ -287,7 +287,7 @@ export function App() {
 }
 ```
 
-- [ ] **Step 4: Run the tests and verify they fail**
+- [x] **Step 4: Run the tests and verify they fail**
 
 Run:
 
@@ -297,7 +297,7 @@ pnpm test
 
 Expected: FAIL because the temporary shell has no iframe navigation or controls.
 
-- [ ] **Step 5: Create the trusted application registry**
+- [x] **Step 5: Create the trusted application registry**
 
 Create `src/apps.ts`:
 
@@ -324,7 +324,7 @@ export type PortalApp = (typeof portalApps)[number];
 export type PortalAppId = PortalApp["id"];
 ```
 
-- [ ] **Step 6: Implement the minimal portal behavior**
+- [x] **Step 6: Implement the minimal portal behavior**
 
 Replace `src/App.tsx` with:
 
@@ -415,7 +415,7 @@ export function App() {
 }
 ```
 
-- [ ] **Step 7: Add the browser entry point and baseline layout**
+- [x] **Step 7: Add the browser entry point and baseline layout**
 
 Create `src/main.tsx`:
 
@@ -444,7 +444,7 @@ body,
 }
 ```
 
-- [ ] **Step 8: Run tests and verify they pass**
+- [x] **Step 8: Run tests and verify they pass**
 
 Run:
 
@@ -454,7 +454,7 @@ pnpm test && pnpm build
 
 Expected: 3 tests pass and the production build exits 0.
 
-- [ ] **Step 9: Commit the behavior**
+- [x] **Step 9: Commit the behavior**
 
 ```bash
 git add src/apps.ts src/test/setup.ts src/App.test.tsx src/App.tsx src/main.tsx src/styles.css
@@ -467,7 +467,7 @@ git commit -m "feat: add persistent iframe switching"
 - Modify: `src/styles.css`
 - Create: `README.md`
 
-- [ ] **Step 1: Replace the temporary styles**
+- [x] **Step 1: Replace the temporary styles**
 
 Replace `src/styles.css` with:
 
@@ -631,7 +631,7 @@ button {
 }
 ```
 
-- [ ] **Step 2: Add concise operator documentation**
+- [x] **Step 2: Add concise operator documentation**
 
 Create `README.md`:
 
@@ -681,7 +681,7 @@ Iframe navigation does not require CORS. This Portal does not fetch child APIs.
 If that changes later, configure API CORS for the exact Portal origin rather than `*`.
 ```
 
-- [ ] **Step 3: Run the full automated checks**
+- [x] **Step 3: Run the full automated checks**
 
 Run:
 
@@ -691,7 +691,7 @@ pnpm test && pnpm build
 
 Expected: 3 tests pass and Vite production build exits 0.
 
-- [ ] **Step 4: Commit presentation and documentation**
+- [x] **Step 4: Commit presentation and documentation**
 
 ```bash
 git add src/styles.css README.md index.html
@@ -703,7 +703,7 @@ git commit -m "docs: document iframe deployment requirements"
 **Files:**
 - Modify only if a verified defect is found.
 
-- [ ] **Step 1: Start the development server**
+- [x] **Step 1: Start the development server**
 
 Run:
 
@@ -713,7 +713,7 @@ pnpm dev --host 127.0.0.1
 
 Expected: Vite reports `http://127.0.0.1:5173/`.
 
-- [ ] **Step 2: Verify the desktop flow**
+- [x] **Step 2: Verify the desktop flow**
 
 Open `http://127.0.0.1:5173/` in a browser and verify:
 
@@ -724,7 +724,7 @@ Open `http://127.0.0.1:5173/` in a browser and verify:
 - Refresh replaces only the active iframe.
 - Open in new window targets the active application.
 
-- [ ] **Step 3: Verify the narrow layout**
+- [x] **Step 3: Verify the narrow layout**
 
 Set the viewport to 390×844 and verify:
 
@@ -732,7 +732,7 @@ Set the viewport to 390×844 and verify:
 - Tabs scroll horizontally if necessary.
 - The visible iframe occupies the remaining height without outer-page overflow.
 
-- [ ] **Step 4: Run final checks**
+- [x] **Step 4: Run final checks**
 
 Run:
 
@@ -742,7 +742,7 @@ pnpm test && pnpm build && git status --short
 
 Expected: 3 tests pass, build exits 0, and only intentional plan progress changes remain.
 
-- [ ] **Step 5: Commit any final verified fixes**
+- [x] **Step 5: Commit any final verified fixes**
 
 If browser verification required changes:
 
@@ -753,7 +753,7 @@ git commit -m "fix: resolve iframe portal smoke findings"
 
 If no changes were required, do not create an empty commit.
 
-- [ ] **Step 6: Push the branch**
+- [x] **Step 6: Push the branch**
 
 Run:
 
