@@ -14,6 +14,7 @@
 
 - `package.json`: scripts, exact dependencies, Node and package-manager constraints.
 - `pnpm-lock.yaml`: generated reproducible dependency lock.
+- `.gitignore`: generated dependencies, build output, coverage, and macOS metadata.
 - `tsconfig.json`: strict browser TypeScript configuration.
 - `vite.config.ts`: React plugin and jsdom test environment.
 - `index.html`: root element and parent-page `frame-src` CSP.
@@ -30,6 +31,7 @@
 
 **Files:**
 - Create: `package.json`
+- Create: `.gitignore`
 - Create: `tsconfig.json`
 - Create: `vite.config.ts`
 - Create: `index.html`
@@ -72,6 +74,15 @@ Create `package.json`:
     "vitest": "4.1.10"
   }
 }
+```
+
+Create `.gitignore`:
+
+```gitignore
+node_modules/
+dist/
+coverage/
+.DS_Store
 ```
 
 - [ ] **Step 2: Create TypeScript and Vite configuration**
@@ -175,7 +186,7 @@ Expected: exit 0 and both tools print their installed versions.
 - [ ] **Step 6: Commit the scaffold**
 
 ```bash
-git add package.json pnpm-lock.yaml tsconfig.json vite.config.ts index.html src/vite-env.d.ts
+git add .gitignore package.json pnpm-lock.yaml tsconfig.json vite.config.ts index.html src/vite-env.d.ts
 git commit -m "chore: scaffold iframe portal"
 ```
 
