@@ -6,8 +6,8 @@ Minimal iframe PoC for:
 - Conflux Scan
 - Storage Scan
 
-The three applications are displayed together as full-width sections in one
-vertically scrolling page.
+On desktop, Online Portal and Conflux Scan share the first row while Storage
+Scan spans the second row. Narrow screens fall back to one column.
 
 ## Local development
 

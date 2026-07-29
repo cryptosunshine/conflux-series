@@ -18,7 +18,7 @@
 - Modify: `src/styles.css`
 - Modify: `README.md`
 
-- [ ] **Step 1: Write the failing layout test**
+- [x] **Step 1: Write the failing layout test**
 
 Add this test to `src/App.test.tsx`:
 
@@ -36,7 +36,7 @@ it("places Storage Scan in the full-width grid row", () => {
 });
 ```
 
-- [ ] **Step 2: Run the test and verify RED**
+- [x] **Step 2: Run the test and verify RED**
 
 Run:
 
@@ -47,7 +47,7 @@ pnpm test src/App.test.tsx
 Expected: the new test fails because Storage Scan does not yet have
 `portal-section--wide`.
 
-- [ ] **Step 3: Add the explicit Storage Scan modifier**
+- [x] **Step 3: Add the explicit Storage Scan modifier**
 
 Change the section opening tag in `src/App.tsx` to:
 
@@ -60,7 +60,7 @@ Change the section opening tag in `src/App.tsx` to:
 >
 ```
 
-- [ ] **Step 4: Implement the responsive CSS Grid**
+- [x] **Step 4: Implement the responsive CSS Grid**
 
 Add the desktop grid columns to `.portal-content` in `src/styles.css`:
 
@@ -91,7 +91,7 @@ Inside the existing `@media (max-width: 720px)` block, update
 }
 ```
 
-- [ ] **Step 5: Update the README layout description**
+- [x] **Step 5: Update the README layout description**
 
 Replace the current layout sentence in `README.md` with:
 
@@ -100,7 +100,7 @@ On desktop, Online Portal and Conflux Scan share the first row while Storage
 Scan spans the second row. Narrow screens fall back to one column.
 ```
 
-- [ ] **Step 6: Run automated verification**
+- [x] **Step 6: Run automated verification**
 
 Run:
 
@@ -111,7 +111,7 @@ git diff --check && pnpm test && pnpm build
 Expected: 5 tests pass, TypeScript exits successfully, and Vite builds the
 production bundle.
 
-- [ ] **Step 7: Verify the layout in a real browser**
+- [x] **Step 7: Verify the layout in a real browser**
 
 At `http://localhost:5173/`, verify:
 
@@ -121,7 +121,7 @@ At `http://localhost:5173/`, verify:
 - Online Portal and Storage Scan render their external pages.
 - Conflux Scan shows the known XFO block until its CDN or origin header changes.
 
-- [ ] **Step 8: Commit and push**
+- [x] **Step 8: Commit and push**
 
 Commit the implementation and completed plan, then push
 `codex/iframe-poc` to `origin`.

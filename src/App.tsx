@@ -10,7 +10,12 @@ export function App() {
 
       <div className="portal-content">
         {portalApps.map((app) => (
-          <section className="portal-section" key={app.id}>
+          <section
+            className={`portal-section${
+              app.id === "storage-scan" ? " portal-section--wide" : ""
+            }`}
+            key={app.id}
+          >
             <header className="section-header">
               <h2>{app.label}</h2>
               <a

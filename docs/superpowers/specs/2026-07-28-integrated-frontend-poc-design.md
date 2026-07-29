@@ -16,9 +16,12 @@
 
 ## 2. 页面
 
-项目使用 Vite、React、TypeScript 和 pnpm，只实现一个纵向页面：
+项目使用 Vite、React、TypeScript 和 pnpm，只实现一个响应式 2+1 网格页面：
 
-- 三个系统从上到下按全宽区块排列，同时创建和显示。
+- 桌面端第一行并排显示 Online Portal 和 Conflux Scan，第二行由 Storage
+  Scan 横跨两列。
+- `720px` 及以下改为三个全宽区块纵向排列。
+- 三个系统同时创建和显示。
 - 每个区块包含系统名称、新窗口链接和对应 iframe。
 - iframe 桌面端高度为 `900px`，窄屏高度为 `760px`；页面通过外层纵向滚动浏览不同系统。
 - 不提供系统切换按钮、激活状态或切换逻辑。
@@ -104,7 +107,7 @@ Online Portal 第一阶段在 iframe 内正常显示登录页面，由用户手�
 
 第一阶段完成标准：
 
-1. 页面从上到下同时显示三个系统的 iframe。
+1. 桌面端按照上方两个、下方一个的 2+1 网格同时显示三个 iframe，窄屏为单列。
 2. Online Portal 在 iframe 中显示登录页。
 3. Conflux Scan 修改响应头后可以在 iframe 中显示。
 4. Storage Scan 可以在 iframe 中显示。

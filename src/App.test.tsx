@@ -21,6 +21,18 @@ describe("App", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("places Storage Scan in the full-width grid row", () => {
+    render(<App />);
+
+    const onlinePortal = screen.getByTitle("Online Portal").closest("section");
+    const confluxScan = screen.getByTitle("Conflux Scan").closest("section");
+    const storageScan = screen.getByTitle("Storage Scan").closest("section");
+
+    expect(onlinePortal).not.toHaveClass("portal-section--wide");
+    expect(confluxScan).not.toHaveClass("portal-section--wide");
+    expect(storageScan).toHaveClass("portal-section--wide");
+  });
+
   it("provides a safe new-window link and iframe policy for each application", () => {
     render(<App />);
 
