@@ -8,6 +8,8 @@ Minimal iframe PoC for:
 
 On desktop, Online Portal and Conflux Scan share the first row while Storage
 Scan spans the second row. Narrow screens fall back to one column.
+A fixed section navigation links to all three applications and moves to the
+bottom edge on narrow screens.
 
 ## Local development
 

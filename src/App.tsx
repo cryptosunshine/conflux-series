@@ -2,18 +2,19 @@ import { portalApps } from "./apps";
 
 export function App() {
   return (
-    <main className="portal-shell">
+    <div className="portal-shell" id="portal-top">
       <header className="portal-header">
         <p className="eyebrow">Conflux Ecosystem</p>
         <h1>Integrated Portal</h1>
       </header>
 
-      <div className="portal-content">
+      <main className="portal-content">
         {portalApps.map((app) => (
           <section
             className={`portal-section${
               app.id === "storage-scan" ? " portal-section--wide" : ""
             }`}
+            id={app.id}
             key={app.id}
           >
             <header className="section-header">
@@ -34,7 +35,37 @@ export function App() {
             />
           </section>
         ))}
-      </div>
-    </main>
+      </main>
+
+      <nav className="portal-shortcuts" aria-label="Portal sections">
+        <ol>
+          {portalApps.map((app, index) => (
+            <li key={app.id}>
+              <a className="portal-shortcut" href={`#${app.id}`}>
+                <span className="shortcut-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{app.navLabel}</span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a className="portal-shortcut" href="#portal-top">
+              <span className="shortcut-index" aria-hidden="true">
+                ↑
+              </span>
+              <span>Back to Top</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <footer className="portal-footer">
+        <strong>Conflux Integrated Portal</strong>
+        <p>
+          Connected services remain operated by their respective applications.
+        </p>
+      </footer>
+    </div>
   );
 }

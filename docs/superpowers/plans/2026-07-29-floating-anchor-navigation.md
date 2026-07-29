@@ -17,7 +17,7 @@
 - Modify: `src/apps.ts`
 - Modify: `src/App.tsx`
 
-- [ ] **Step 1: Write failing navigation tests**
+- [x] **Step 1: Write failing navigation tests**
 
 Add `within` to the Testing Library import in `src/App.test.tsx`:
 
@@ -65,7 +65,7 @@ it("provides a top shortcut and Portal-owned footer", () => {
 });
 ```
 
-- [ ] **Step 2: Run the tests and verify RED**
+- [x] **Step 2: Run the tests and verify RED**
 
 Run:
 
@@ -76,7 +76,7 @@ pnpm test src/App.test.tsx
 Expected: the two new tests fail because the navigation, anchor targets, and
 footer do not exist.
 
-- [ ] **Step 3: Add navigation labels to the application registry**
+- [x] **Step 3: Add navigation labels to the application registry**
 
 Add these `navLabel` values in `src/apps.ts`:
 
@@ -88,7 +88,7 @@ navLabel: "Storage Scan",
 
 Each value belongs to its corresponding existing registry entry.
 
-- [ ] **Step 4: Render the semantic page shell**
+- [x] **Step 4: Render the semantic page shell**
 
 Replace `src/App.tsx` with:
 
@@ -166,7 +166,7 @@ export function App() {
 }
 ```
 
-- [ ] **Step 5: Run the component tests and verify GREEN**
+- [x] **Step 5: Run the component tests and verify GREEN**
 
 Run:
 
@@ -182,13 +182,13 @@ Expected: all six `App` tests pass.
 - Modify: `src/styles.css`
 - Modify: `README.md`
 
-- [ ] **Step 1: Add smooth anchors and desktop spacing**
+- [x] **Step 1: Add smooth anchors and desktop spacing**
 
 In `src/styles.css`, set `scroll-behavior: smooth` on `html`, change the
 desktop `.portal-content` right padding to `168px`, and add
 `scroll-margin-top: 24px` to `.portal-section`.
 
-- [ ] **Step 2: Add the fixed desktop navigation**
+- [x] **Step 2: Add the fixed desktop navigation**
 
 Add these styles:
 
@@ -251,7 +251,7 @@ Add these styles:
 }
 ```
 
-- [ ] **Step 3: Add the Portal footer**
+- [x] **Step 3: Add the Portal footer**
 
 Add:
 
@@ -275,7 +275,7 @@ Add:
 }
 ```
 
-- [ ] **Step 4: Add the narrow-screen bottom navigation**
+- [x] **Step 4: Add the narrow-screen bottom navigation**
 
 Add a `@media (max-width: 960px)` block:
 
@@ -343,7 +343,7 @@ Add reduced-motion behavior:
 }
 ```
 
-- [ ] **Step 5: Update the README**
+- [x] **Step 5: Update the README**
 
 Add this sentence after the layout description:
 
@@ -352,7 +352,7 @@ A fixed section navigation links to all three applications and moves to the
 bottom edge on narrow screens.
 ```
 
-- [ ] **Step 6: Run automated verification**
+- [x] **Step 6: Run automated verification**
 
 Run:
 
@@ -362,7 +362,7 @@ git diff --check && pnpm test && pnpm build
 
 Expected: seven total tests pass and Vite produces a production bundle.
 
-- [ ] **Step 7: Verify in a real browser**
+- [x] **Step 7: Verify in a real browser**
 
 At `http://localhost:5173/`, verify:
 
@@ -374,7 +374,7 @@ At `http://localhost:5173/`, verify:
 - At narrow width, the CSS moves navigation to the bottom and preserves the
   single-column layout.
 
-- [ ] **Step 8: Commit and push**
+- [x] **Step 8: Commit and push**
 
 Commit the implementation and completed plan, then push
 `codex/iframe-poc` to `origin`.
