@@ -35,10 +35,18 @@ body {
 }
 
 .portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   padding: 20px 24px 22px;
   color: #f7fbf9;
   background: #102f28;
   border-bottom: 1px solid #24483f;
+}
+
+.portal-header__wallet {
+  flex: 0 0 auto;
 }
 
 .portal-header h1,
@@ -245,6 +253,8 @@ body {
 
 @media (max-width: 720px) {
   .portal-header {
+    align-items: flex-start;
+    flex-direction: column;
     padding: 16px 14px 18px;
   }
 

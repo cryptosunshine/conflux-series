@@ -40,6 +40,25 @@ pnpm test
 pnpm build
 ```
 
+## Wallet connector
+
+The Portal header uses Wagmi + RainbowKit and starts with Conflux eSpace
+Testnet (chain ID `71`). Injected browser wallets such as MetaMask and Fluent
+are enabled by default.
+
+Optional environment variables:
+
+```bash
+VITE_CONFLUX_ESPACE_RPC_URL=https://evmtestnet.confluxrpc.com
+VITE_WALLETCONNECT_PROJECT_ID=your-walletconnect-project-id
+```
+
+The WalletConnect connector is only added when
+`VITE_WALLETCONNECT_PROJECT_ID` is set. This PoC connects the main Portal only;
+it does not modify the iframe applications or guarantee that their own wallet
+buttons become connected. That behavior must be tested in a browser with a
+wallet extension and depends on the iframe origin and each child application.
+
 ## Conflux Scan embedding requirement
 
 `https://www.confluxscan.org/` currently returns:

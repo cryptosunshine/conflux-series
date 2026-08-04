@@ -2,10 +2,19 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { App } from "./App";
 import { portalApps } from "./apps";
+import { PortalProviders } from "./providers";
+
+function renderPortal() {
+  return render(
+    <PortalProviders>
+      <App />
+    </PortalProviders>,
+  );
+}
 
 describe("App", () => {
   it("renders every application iframe at the same time", () => {
-    render(<App />);
+    renderPortal();
 
     for (const app of portalApps) {
       const frame = screen.getByTitle(app.label);
@@ -16,13 +25,14 @@ describe("App", () => {
   });
 
   it("does not render application switching buttons", () => {
-    render(<App />);
+    renderPortal();
 
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Connect Wallet" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /switch app/i })).not.toBeInTheDocument();
   });
 
   it("places Storage Scan in the full-width grid row", () => {
-    render(<App />);
+    renderPortal();
 
     const onlinePortal = screen.getByTitle("Online Portal").closest("section");
     const confluxScan = screen.getByTitle("Conflux Scan").closest("section");
@@ -34,7 +44,7 @@ describe("App", () => {
   });
 
   it("links the floating navigation to every application section", () => {
-    render(<App />);
+    renderPortal();
 
     const navigation = screen.getByRole("navigation", {
       name: "Portal sections",
@@ -54,7 +64,7 @@ describe("App", () => {
   });
 
   it("provides a top shortcut and Portal-owned footer", () => {
-    render(<App />);
+    renderPortal();
 
     expect(screen.getByRole("link", { name: "Back to Top" })).toHaveAttribute(
       "href",
@@ -70,7 +80,7 @@ describe("App", () => {
   });
 
   it("provides a safe new-window link and iframe policy for each application", () => {
-    render(<App />);
+    renderPortal();
 
     for (const app of portalApps) {
       const link = screen.getByRole("link", {
@@ -86,5 +96,14 @@ describe("App", () => {
         "strict-origin-when-cross-origin",
       );
     }
+  });
+
+  it("renders the main-page wallet connector", () => {
+    renderPortal();
+
+    expect(screen.getByTestId("wallet-connector")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Connect Wallet" }),
+    ).toBeInTheDocument();
   });
 });

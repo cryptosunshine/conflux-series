@@ -1,11 +1,41 @@
+import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { useCallback, useEffect, useRef } from "react";
+import { useAccount, useChainId } from "wagmi";
 import { portalApps } from "./apps";
+import type { PortalApp, PortalAppId } from "./apps";
+import { broadcastWalletState } from "./wallet/sync";
 
 export function App() {
+  const frameRefs = useRef<Partial<Record<PortalAppId, HTMLIFrameElement | null>>>({});
+  const { address, isConnected } = useAccount();
+  const chainId = useChainId();
+  const syncWalletState = useCallback(
+    (app: PortalApp, frame: HTMLIFrameElement | null = frameRefs.current[app.id] ?? null) => {
+      broadcastWalletState(frame, app.url, {
+        address,
+        chainId,
+        isConnected,
+      });
+    },
+    [address, chainId, isConnected],
+  );
+
+  useEffect(() => {
+    for (const app of portalApps) {
+      syncWalletState(app);
+    }
+  }, [syncWalletState]);
+
   return (
     <div className="portal-shell" id="portal-top">
       <header className="portal-header">
-        <p className="eyebrow">Conflux Ecosystem</p>
-        <h1>Integrated Portal</h1>
+        <div className="portal-header__identity">
+          <p className="eyebrow">Conflux Ecosystem</p>
+          <h1>Integrated Portal</h1>
+        </div>
+        <div className="portal-header__wallet" data-testid="wallet-connector">
+          <ConnectButton showBalance={false} />
+        </div>
       </header>
 
       <main className="portal-content">
@@ -31,6 +61,10 @@ export function App() {
             <iframe
               title={app.label}
               src={app.url}
+              ref={(frame) => {
+                frameRefs.current[app.id] = frame;
+              }}
+              onLoad={(event) => syncWalletState(app, event.currentTarget)}
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </section>
