@@ -6,7 +6,7 @@ describe("Vite development server", () => {
     expect(config).toMatchObject({
       server: {
         host: "localhost",
-        port: 5173,
+        port: 5176,
         strictPort: true,
       },
     });
